@@ -1,0 +1,8 @@
+backend/__pycache__
+frontend/node_modules
+venv
+pharm.db
+data/medicines.csv
+
+*.csv
+*.parquet

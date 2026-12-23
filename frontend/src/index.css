@@ -1,0 +1,11 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+body{font-family:Inter,sans-serif;background:#f7f6f2;color:#0b0f14}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em}
+.money,td{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+input,select{border:1px solid #d8d6cf;border-radius:12px;padding:10px;min-width:0;background:#fff;color:#0b0f14}
+.card{background:rgba(255,255,255,.75);border:1px solid rgba(11,15,20,.1);border-radius:16px;backdrop-filter:blur(12px);transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:rgba(4,120,87,.5);box-shadow:0 12px 32px -16px rgba(4,120,87,.4)}
+button:focus-visible{outline:2px solid #00a870;outline-offset:2px}
+.shimmer{background:linear-gradient(90deg,#eceae4,#fff,#eceae4);background-size:200% 100%;animation:sweep 1.4s linear infinite}
+@keyframes sweep{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.shimmer{animation:none}}

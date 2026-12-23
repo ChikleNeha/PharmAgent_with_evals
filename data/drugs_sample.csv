@@ -1,0 +1,6 @@
+disease_name,med_name,final_price,prescription_required,drug_variant,drug_manufacturer,drug_content,generic_name
+Fever,Demo Paracetamol 500,30,,10 tablets,Demo Labs,Pain and fever relief,Paracetamol
+Pain,Demo Ibuprofen 400,45,,10 tablets,Demo Labs,Pain and inflammation,Ibuprofen
+Allergy,Demo Cetirizine 10,25,,10 tablets,Demo Labs,Sneezing and itching,Cetirizine
+Infection,Demo Amoxicillin 500,90,Rx required,10 capsules,Demo Labs,Antibiotic,Amoxicillin
+Diabetes,Demo Metformin 500,40,Rx required,15 tablets,Demo Labs,Blood sugar control,Metformin
