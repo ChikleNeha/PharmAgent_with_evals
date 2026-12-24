@@ -3,6 +3,7 @@ frontend/node_modules
 venv
 pharm.db
 data/medicines.csv
+.env
 
 *.csv
 *.parquet

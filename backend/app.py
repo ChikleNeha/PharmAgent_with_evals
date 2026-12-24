@@ -9,6 +9,7 @@ from typing import Literal, Optional
 from .engine import check, refill
 from .seed import seed
 from .agents import route, advise, compliance, support, fulfil
+from langsmith import traceable
 csv.field_size_limit(10**8)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -192,6 +193,10 @@ def chat_stream(m: Chat):
         while (item := events.get()) is not None:
             yield f"data: {json.dumps({'type': item[0], 'data': item[1]})}\n\n"
     return StreamingResponse(send(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+
+
+
+@traceable(name="chat_request", process_inputs=lambda x: {"message": x["m"].message})
 
 def run_chat(m, c, step=lambda s: None, tok=None):
     if m.chat_id: one(c,"SELECT 1 FROM chats WHERE id=? AND customer_id=?", m.chat_id, m.customer_id)
