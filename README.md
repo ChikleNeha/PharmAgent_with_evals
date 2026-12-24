@@ -111,7 +111,7 @@ python -m pytest
 python eval_langsmith.py         # needs Ollama running and LANGSMITH_API_KEY
 ```
 
-## Evaluation Baseline (Work in Progress — v1)
+## Evaluation Baseline (Work in Progress : v1)
 
 | Metric | Result |
 |---|---|
