@@ -4,7 +4,7 @@ A multi-agent pharmacy storefront and pharmacist console that takes text or voic
 
 ![Status: WIP](https://img.shields.io/badge/status-work_in_progress-orange)
 
-> **Status: Actively under development.** Current metrics reflect an initial v1 baseline used to catch failure modes, not final production benchmarks.
+> **Status: Actively under development.** Evaluation metrics are used to catch failure modes and are not final production benchmarks.
 
 ## Key Features
 
@@ -111,22 +111,25 @@ python -m pytest
 python eval_langsmith.py         # needs Ollama running and LANGSMITH_API_KEY
 ```
 
-## Evaluation Baseline (Work in Progress : v1)
+## Evaluation (Work in Progress : v3)
 
-| Metric | Result |
-|---|---|
-| `non_empty_output` | 1.00 AVG (10/10) |
-| `tool_selection_accuracy` | 0.60 AVG (6/10) |
-| Latency (P50) | 10.49s (range ~6.79s–51.29s; row 1 outlier) |
-| Tokens / Cost | 0 / $0.00 (telemetry hook not yet wired) |
+Tool-routing accuracy improved from **60% to 89%**, while the evaluation dataset grew from 10 to 18 cases, now including Hindi input.
 
-- 4 misses on rows 2, 5, 7 and 10 (privacy, data deletion, and card-details refusal/support routing).
+| Metric | v1 (10 cases) | v3 (18 cases) |
+|---|---|---|
+| `tool_selection_accuracy` | 0.60 (6/10) | **0.89 (16/18)** |
+| `non_empty_output` | 1.00 (10/10) | 0.94 (17/18) |
+| Total tokens | not recorded | 3,915 (2,984 input / 931 output) |
+| Cost | $0.00 | $0.00 |
+
+*v1 and v3 use different dataset sizes, so the scores are not a like-for-like comparison.*
 
 ## Roadmap / Next Fixes
 
-- [ ] Fix routing misses on privacy, data deletion, and card-details support cases
-- [ ] Wire token and cost telemetry into LangSmith
-- [ ] Expand the evaluation dataset beyond 10 cases and re-run benchmarks
+- [x] Wire token telemetry into LangSmith
+- [x] Expand the evaluation dataset beyond 10 cases and re-run benchmarks
+- [ ] Fix the 2 remaining routing misses
+- [ ] Fix the 1 empty output
 - [ ] Add sample screenshots or a short demo GIF/video
 
 ## License & Author
